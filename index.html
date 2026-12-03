@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNACKORA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#fffaf3;color:#423126}
+header,footer{background:#713d25;color:white;text-align:center;padding:18px}
+main{max-width:800px;margin:30px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:10px;box-shadow:0 2px 8px #ddd}
+h2{color:#713d25}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:5px}
+button{background:#713d25;color:white;border:0;cursor:pointer}
+.hapus{background:#dc3545}
+.produk{border-bottom:1px solid #ddd;padding:12px 0}
+.produk img{width:100px;height:80px;object-fit:cover;border-radius:5px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>SNACKORA.</h2>
+<p>Snack Nusantara, Rasa Istimewa!</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Tambah Produk</h2>
+<form id="formMenu">
+<input id="nama" placeholder="Nama produk" required>
+<select id="kategori" required>
+<option value="">Pilih kategori</option>
+<option>Keripik</option>
+<option>Kue</option>
+<option>Snack</option>
+<option>Tradisional</option>
+</select>
+<input id="harga" type="number" placeholder="Harga" min="1" required>
+<textarea id="deskripsi" placeholder="Deskripsi produk" required></textarea>
+<input id="foto" type="url" placeholder="URL foto produk" required>
+<button>Tambah Produk</button>
+</form>
+<p id="pesan"></p>
+</div>
+
+<div class="card">
+<h2>Daftar Produk</h2>
+<div id="daftar">Memuat produk...</div>
+</div>
+
+<div class="card">
+<h2>Kotak Saran</h2>
+<form id="formSaran">
+<input id="namaSaran" placeholder="Nama" required>
+<textarea id="isiSaran" placeholder="Kritik dan saran" required></textarea>
+<button>Kirim Saran</button>
+</form>
+<p id="pesanSaran"></p>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 SNACKORA</p>
+</footer>
+
+<script>
+// KONEKSI SUPABASE
+const db=supabase.createClient(
+"https://lmjezkghnonzqpvdwxpl.supabase.co",
+"sb_publishable_v2JtFAfBiW09J7BLkLIj2Q__c8c7k4q"
+);
+
+const $=id=>document.getElementById(id);
+
+// MENAMPILKAN PRODUK
+async function tampilkan(){
+const {data,error}=await db.from("produk_snack").select("*").order("id",{ascending:false});
+if(error){$("daftar").textContent="Gagal memuat produk";return;}
+
+$("daftar").innerHTML=data.length?data.map(p=>`
+<div class="produk">
+<img src="${esc(p.foto)}" alt="${esc(p.nama)}">
+<h3>${esc(p.nama)}</h3>
+<p>${esc(p.kategori)} - Rp ${Number(p.harga).toLocaleString("id-ID")}</p>
+<p>${esc(p.deskripsi)}</p>
+<button class="hapus" data-id="${esc(p.id)}">Hapus</button>
+</div>`).join(""):"Belum ada produk.";
+}
+
+// AMANKAN TEKS
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+// TAMBAH PRODUK
+$("formMenu").onsubmit=async e=>{
+e.preventDefault();
+const {error}=await db.from("produk_snack").insert({
+nama:$("nama").value.trim(),
+kategori:$("kategori").value,
+harga:Number($("harga").value),
+deskripsi:$("deskripsi").value.trim(),
+foto:$("foto").value.trim()
+});
+$("pesan").textContent=error?"Gagal menambahkan!":"Produk berhasil ditambahkan!";
+if(!error){e.target.reset();tampilkan();}
+};
+
+// HAPUS PRODUK
+$("daftar").onclick=async e=>{
+const id=e.target.dataset.id;
+if(!id||!confirm("Hapus produk?"))return;
+const {error}=await db.from("produk_snack").delete().eq("id",id);
+if(error)alert("Gagal menghapus!");
+else tampilkan();
+};
+
+// KIRIM SARAN
+$("formSaran").onsubmit=async e=>{
+e.preventDefault();
+const {error}=await db.from("kotak_saran").insert({
+nama:$("namaSaran").value.trim(),
+pesan:$("isiSaran").value.trim()
+});
+$("pesanSaran").textContent=error?"Gagal mengirim!":"Saran berhasil dikirim!";
+if(!error)e.target.reset();
+};
+
+// JALANKAN
+tampilkan();
+</script>
+
+</body>
+</html>
