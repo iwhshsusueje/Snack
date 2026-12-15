@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SNACKORA | Company Profile</title>
+<title>SNACKORA | Profil Perusahaan</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -19,17 +18,17 @@
 html{scroll-behavior:smooth}
 
 :root{
- --black:#080808;
- --dark:#111;
- --card:#181818;
- --gold:#d6ad60;
- --white:#f5f5f5;
- --gray:#aaa;
+ --hitam:#080808;
+ --gelap:#121212;
+ --kartu:#1b1b1b;
+ --emas:#d6ad60;
+ --putih:#fff;
+ --abu:#aaa;
 }
 
 body{
- background:var(--black);
- color:var(--white);
+ background:var(--hitam);
+ color:var(--putih);
  line-height:1.7;
 }
 
@@ -41,13 +40,13 @@ a{text-decoration:none;color:inherit}
  padding:0 22px;
 }
 
-/* NAVBAR */
+/* NAVIGASI */
 
 nav{
  position:sticky;
  top:0;
  z-index:100;
- background:#080808f5;
+ background:#080808;
  border-bottom:1px solid #292929;
 }
 
@@ -56,51 +55,50 @@ nav{
  justify-content:space-between;
  align-items:center;
  min-height:75px;
- gap:20px;
+ flex-wrap:wrap;
 }
 
 .logo{
  font-size:27px;
  font-weight:bold;
  letter-spacing:3px;
- color:white;
 }
 
-.logo span{color:var(--gold)}
+.logo span{color:var(--emas)}
 
 .nav-links{
  display:flex;
- gap:25px;
+ gap:23px;
 }
 
 .nav-links a{
- font-size:13px;
  color:#ddd;
+ font-size:13px;
  transition:.3s;
 }
 
-.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover{color:var(--emas)}
 
 .menu-btn{
  display:none;
  background:none;
- color:white;
  border:0;
+ color:white;
  font-size:27px;
  width:auto;
  cursor:pointer;
 }
 
-/* HERO */
+/* BERANDA */
 
 .hero{
- min-height:590px;
+ min-height:570px;
  display:flex;
  align-items:center;
  background:
- linear-gradient(90deg,#080808 15%,#080808c9 60%,#08080870),
- url('https://images.unsplash.com/photo-1621939514649-280e2aa2f8c3?w=1600')
- center/cover;
+ radial-gradient(ellipse at 80% 50%,#47351c 0%,transparent 40%),
+ linear-gradient(120deg,#080808,#17130d);
+ border-bottom:1px solid #292929;
 }
 
 .hero-content{
@@ -109,28 +107,28 @@ nav{
 }
 
 .hero small{
- color:var(--gold);
- letter-spacing:5px;
+ color:var(--emas);
+ letter-spacing:4px;
  font-weight:bold;
 }
 
 .hero h1{
  font-size:62px;
- line-height:1.15;
+ line-height:1.2;
  margin:20px 0;
 }
 
-.hero h1 span{color:var(--gold)}
+.hero h1 span{color:var(--emas)}
 
 .hero p{
- color:#ccc;
- font-size:17px;
  max-width:570px;
+ color:#bbb;
+ font-size:17px;
 }
 
 .btn{
  display:inline-block;
- background:var(--gold);
+ background:var(--emas);
  color:#111;
  padding:13px 30px;
  margin-top:27px;
@@ -144,18 +142,18 @@ nav{
  transform:translateY(-3px);
 }
 
-/* SECTION */
+/* BAGIAN UMUM */
 
 section{padding:85px 0}
 
 .section-title{
  text-align:center;
- margin-bottom:50px;
+ margin-bottom:45px;
 }
 
 .section-title small{
- color:var(--gold);
- letter-spacing:4px;
+ color:var(--emas);
+ letter-spacing:3px;
  font-weight:bold;
 }
 
@@ -164,45 +162,33 @@ section{padding:85px 0}
  margin:10px 0;
 }
 
-.section-title p{color:var(--gray)}
+.section-title p{color:var(--abu)}
 
-/* ABOUT */
+/* TENTANG KAMI */
 
-.about-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
-}
-
-.profile-photo{
- width:100%;
- height:450px;
- object-fit:cover;
- object-position:center 35%;
+.about-content{
+ max-width:850px;
+ margin:auto;
+ text-align:center;
+ padding:40px 30px;
+ background:var(--gelap);
+ border:1px solid #333;
  border-radius:10px;
- border:2px solid #b18b4b;
- box-shadow:0 10px 40px #000;
 }
 
-.about-text small{
- color:var(--gold);
- letter-spacing:3px;
+.about-content h2{
+ font-size:35px;
+ margin-bottom:20px;
 }
 
-.about-text h2{
- font-size:37px;
- margin:12px 0 20px;
-}
+.about-content h2 span{color:var(--emas)}
 
-.about-text h2 span{color:var(--gold)}
-
-.about-text p{
+.about-content p{
  color:#bbb;
  margin-bottom:15px;
 }
 
-/* VISION MISSION */
+/* VISI MISI */
 
 .vision{
  background:#111;
@@ -217,14 +203,14 @@ section{padding:85px 0}
 }
 
 .vm-card{
- background:var(--card);
+ background:var(--kartu);
  padding:35px;
  border:1px solid #333;
  border-radius:9px;
 }
 
 .vm-card h3{
- color:var(--gold);
+ color:var(--emas);
  font-size:25px;
  margin-bottom:15px;
 }
@@ -240,7 +226,7 @@ section{padding:85px 0}
 }
 
 .feature{
- background:var(--card);
+ background:var(--kartu);
  padding:35px 23px;
  text-align:center;
  border:1px solid #303030;
@@ -250,16 +236,17 @@ section{padding:85px 0}
 
 .feature:hover{
  transform:translateY(-7px);
- border-color:var(--gold);
+ border-color:var(--emas);
 }
 
 .feature .icon{
  font-size:40px;
+ color:var(--emas);
  margin-bottom:15px;
 }
 
 .feature h3{
- color:var(--gold);
+ color:var(--emas);
  margin-bottom:10px;
 }
 
@@ -268,10 +255,11 @@ section{padding:85px 0}
  font-size:14px;
 }
 
-/* PRODUCTS */
+/* PRODUK KAMI */
 
 .products{
  background:#111;
+ border-top:1px solid #292929;
 }
 
 .product-grid{
@@ -282,39 +270,37 @@ section{padding:85px 0}
 
 .product-card{
  background:#1b1b1b;
+ padding:25px;
  border:1px solid #333;
  border-radius:9px;
- overflow:hidden;
  transition:.3s;
 }
 
 .product-card:hover{
  transform:translateY(-5px);
- border-color:var(--gold);
+ border-color:var(--emas);
 }
 
-.product-card img{
- width:100%;
- height:210px;
- object-fit:cover;
+.product-number{
+ color:var(--emas);
+ font-size:30px;
+ font-weight:bold;
 }
 
-.product-info{padding:20px}
-
-.product-info h3{
- color:var(--gold);
- margin-bottom:5px;
+.product-card h3{
+ color:white;
+ margin:10px 0;
 }
 
-.product-info p{
+.product-card p{
  color:#aaa;
  font-size:14px;
 }
 
 .price{
- color:var(--gold)!important;
+ color:var(--emas)!important;
  font-weight:bold;
- margin-top:10px;
+ margin-top:12px;
 }
 
 .empty{
@@ -323,7 +309,7 @@ section{padding:85px 0}
  grid-column:1/-1;
 }
 
-/* CONTACT */
+/* KONTAK */
 
 .contact-box{
  background:linear-gradient(135deg,#202020,#111);
@@ -334,8 +320,8 @@ section{padding:85px 0}
 }
 
 .contact-box small{
- color:var(--gold);
- letter-spacing:4px;
+ color:var(--emas);
+ letter-spacing:3px;
 }
 
 .contact-box h2{
@@ -343,13 +329,11 @@ section{padding:85px 0}
  margin:15px 0;
 }
 
-.contact-box p{
- color:#aaa;
-}
+.contact-box p{color:#aaa}
 
 .contact-email{
  display:inline-block;
- color:var(--gold);
+ color:var(--emas);
  margin-top:15px;
  font-size:17px;
 }
@@ -363,11 +347,8 @@ footer{
  border-top:1px solid #292929;
 }
 
-footer h2{
- letter-spacing:4px;
-}
-
-footer h2 span{color:var(--gold)}
+footer h2{letter-spacing:4px}
+footer h2 span{color:var(--emas)}
 
 footer p{
  color:#888;
@@ -375,7 +356,7 @@ footer p{
  margin-top:8px;
 }
 
-/* RESPONSIVE */
+/* TAMPILAN HP */
 
 @media(max-width:750px){
 
@@ -397,11 +378,7 @@ footer p{
 
  .hero h1{font-size:43px}
 
- .about-grid,.vm-grid{
-  grid-template-columns:1fr;
- }
-
- .profile-photo{height:390px}
+ .vm-grid{grid-template-columns:1fr}
 
  .feature-grid,.product-grid{
   grid-template-columns:1fr 1fr;
@@ -418,7 +395,9 @@ footer p{
   grid-template-columns:1fr;
  }
 
- .about-text h2{font-size:30px}
+ .about-content{padding:25px 18px}
+
+ .about-content h2{font-size:29px}
 
  .section-title h2{font-size:29px}
 
@@ -429,7 +408,7 @@ footer p{
 
 <body>
 
-<!-- NAVBAR -->
+<!-- NAVIGASI -->
 
 <nav>
 <div class="container nav-content">
@@ -445,55 +424,63 @@ footer p{
   <a href="#about">Tentang Kami</a>
   <a href="#visi">Visi & Misi</a>
   <a href="#keunggulan">Keunggulan</a>
-  <a href="#produk">Produk</a>
+  <a href="#produk">Produk Kami</a>
   <a href="#kontak">Kontak</a>
  </div>
 
 </div>
 </nav>
 
-<!-- HERO -->
+<!-- BERANDA -->
 
 <header class="hero" id="home">
 <div class="container hero-content">
 
- <small>WELCOME TO SNACKORA</small>
+ <small>SELAMAT DATANG DI SNACKORA</small>
 
  <h1>
-  THE TASTE OF<br>
+  CITA RASA<br>
   <span>NUSANTARA.</span>
  </h1>
 
  <p>
-  Menghadirkan berbagai pilihan camilan dengan
-  cita rasa istimewa. Temukan pengalaman menikmati
-  snack yang berbeda bersama SNACKORA.
+  Menghadirkan berbagai pilihan camilan
+  dengan cita rasa istimewa. Temukan
+  pengalaman menikmati snack yang berbeda
+  bersama SNACKORA.
  </p>
 
- <a href="#about" class="btn">Jelajahi SNACKORA →</a>
+ <a href="#about" class="btn">
+  Jelajahi SNACKORA →
+ </a>
 
 </div>
 </header>
 
-<!-- ABOUT -->
+<!-- TENTANG KAMI -->
 
 <section id="about">
-<div class="container about-grid">
+<div class="container">
 
+ <div class="section-title">
+  <small>PROFIL PERUSAHAAN</small>
+  <h2>Tentang Kami</h2>
+ </div>
 
- <div class="about-text">
+ <div class="about-content">
 
-  <small>ABOUT SNACKORA</small>
-
-  <h2>
-   Mengenal <span>SNACKORA</span>
-  </h2>
+  <h2>Mengenal <span>SNACKORA</span></h2>
 
   <p>
-   SNACKORA merupakan brand yang berfokus pada
-   pengenalan dan penyediaan berbagai pilihan camilan.
-   Kami mengangkat kekayaan cita rasa snack Nusantara
-   agar semakin dikenal dan dinikmati.
+   SNACKORA merupakan brand yang berfokus
+   pada pengenalan dan penyediaan berbagai
+   pilihan camilan.
+  </p>
+
+  <p>
+   Kami mengangkat kekayaan cita rasa snack
+   Nusantara agar semakin dikenal dan dinikmati
+   oleh berbagai kalangan.
   </p>
 
   <p>
@@ -502,23 +489,17 @@ footer p{
    menikmati camilan yang menyenangkan.
   </p>
 
-  <p>
-   Kami percaya bahwa camilan bukan hanya makanan,
-   tetapi juga bagian dari momen kebersamaan.
-  </p>
-
  </div>
-
 </div>
 </section>
 
-<!-- VISI MISI -->
+<!-- VISI DAN MISI -->
 
 <section class="vision" id="visi">
 <div class="container">
 
  <div class="section-title">
-  <small>OUR DIRECTION</small>
+  <small>ARAH DAN TUJUAN</small>
   <h2>Visi & Misi</h2>
   <p>Tujuan dan komitmen SNACKORA.</p>
  </div>
@@ -554,7 +535,7 @@ footer p{
 <div class="container">
 
  <div class="section-title">
-  <small>WHY SNACKORA</small>
+  <small>NILAI PERUSAHAAN</small>
   <h2>Keunggulan Kami</h2>
   <p>Nilai yang menjadi bagian dari SNACKORA.</p>
  </div>
@@ -592,32 +573,34 @@ footer p{
 </div>
 </section>
 
-<!-- PRODUK -->
+<!-- PRODUK KAMI -->
 
 <section class="products" id="produk">
 <div class="container">
 
  <div class="section-title">
-  <small>OUR PRODUCTS</small>
-  <h2>Produk Unggulan</h2>
-  <p>Jelajahi pilihan produk SNACKORA.</p>
+  <small>DAFTAR PRODUK</small>
+  <h2>Produk Kami</h2>
+  <p>
+   Berbagai pilihan camilan dengan cita rasa istimewa.
+  </p>
  </div>
 
  <div class="product-grid" id="daftarProduk">
-  <p class="empty">Memuat produk...</p>
+  <p class="empty">Sedang memuat produk...</p>
  </div>
 
 </div>
 </section>
 
-<!-- CONTACT -->
+<!-- KONTAK -->
 
 <section id="kontak">
 <div class="container">
 
  <div class="contact-box">
 
-  <small>GET IN TOUCH</small>
+  <small>HUBUNGI KAMI</small>
 
   <h2>Mari Terhubung Bersama Kami</h2>
 
@@ -639,7 +622,6 @@ footer p{
   </a>
 
  </div>
-
 </div>
 </section>
 
@@ -652,14 +634,14 @@ footer p{
 
  <p>Snack Nusantara, Rasa Istimewa!</p>
 
- <p>© 2026 SNACKORA. All Rights Reserved.</p>
+ <p>© 2026 SNACKORA. Hak Cipta Dilindungi.</p>
 
 </div>
 </footer>
 
 <script>
 
-// MENU MOBILE
+// MENU NAVIGASI
 
 function toggleMenu(){
  document.getElementById("navLinks")
@@ -673,7 +655,7 @@ document.querySelectorAll(".nav-links a").forEach(link=>{
  });
 });
 
-// SUPABASE
+// KONEKSI SUPABASE
 
 const db = supabase.createClient(
  "https://lmjezkghnonzqpvdwxpl.supabase.co",
@@ -692,20 +674,6 @@ function esc(value){
  }[c]));
 }
 
-// VALIDASI FOTO
-
-function safeImage(url){
- try{
-  const parsed = new URL(url);
-
-  return ["https:","http:"].includes(parsed.protocol)
-   ? esc(parsed.href)
-   : "";
- }catch{
-  return "";
- }
-}
-
 // MENAMPILKAN PRODUK
 
 async function tampilkanProduk(){
@@ -714,12 +682,12 @@ async function tampilkanProduk(){
 
  const {data,error} = await db
   .from("produk_snack")
-  .select("id,nama,kategori,harga,deskripsi,foto")
+  .select("id,nama,kategori,harga,deskripsi")
   .order("id",{ascending:false});
 
  if(error){
   daftar.innerHTML =
-   '<p class="empty">Gagal memuat produk.</p>';
+   '<p class="empty">Produk belum dapat dimuat.</p>';
   return;
  }
 
@@ -729,31 +697,28 @@ async function tampilkanProduk(){
   return;
  }
 
- daftar.innerHTML = data.map(p=>`
+ daftar.innerHTML = data.map((p,index)=>`
   <div class="product-card">
 
-   <img
-    src="${safeImage(p.foto)}"
-    alt="${esc(p.nama)}"
-    loading="lazy"
-    onerror="this.style.display='none'">
-
-   <div class="product-info">
-
-    <h3>${esc(p.nama)}</h3>
-
-    <p>${esc(p.kategori)}</p>
-
-    <p>${esc(p.deskripsi)}</p>
-
-    <p class="price">
-     Rp ${Number(p.harga).toLocaleString("id-ID")}
-    </p>
-
+   <div class="product-number">
+    ${String(index+1).padStart(2,"0")}
    </div>
+
+   <h3>${esc(p.nama)}</h3>
+
+   <p>Kategori: ${esc(p.kategori)}</p>
+
+   <p>${esc(p.deskripsi)}</p>
+
+   <p class="price">
+    Rp ${Number(p.harga).toLocaleString("id-ID")}
+   </p>
+
   </div>
  `).join("");
 }
+
+// JALANKAN
 
 tampilkanProduk();
 
@@ -761,4 +726,3 @@ tampilkanProduk();
 
 </body>
 </html>
- 
