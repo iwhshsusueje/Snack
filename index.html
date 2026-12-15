@@ -1,11 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNACKORA | Profil Perusahaan</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{
@@ -255,11 +254,12 @@ section{padding:85px 0}
  font-size:14px;
 }
 
-/* PRODUK KAMI */
+/* PRODUK NUSANTARA */
 
 .products{
  background:#111;
  border-top:1px solid #292929;
+ border-bottom:1px solid #292929;
 }
 
 .product-grid{
@@ -270,43 +270,54 @@ section{padding:85px 0}
 
 .product-card{
  background:#1b1b1b;
- padding:25px;
  border:1px solid #333;
- border-radius:9px;
+ border-radius:10px;
+ overflow:hidden;
  transition:.3s;
 }
 
 .product-card:hover{
- transform:translateY(-5px);
+ transform:translateY(-7px);
  border-color:var(--emas);
 }
 
-.product-number{
+.product-image{
+ height:190px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:85px;
+ background:linear-gradient(135deg,#302515,#171717);
+}
+
+.product-info{
+ padding:23px;
+}
+
+.product-info small{
  color:var(--emas);
- font-size:30px;
- font-weight:bold;
+ letter-spacing:2px;
 }
 
-.product-card h3{
+.product-info h3{
+ margin:8px 0;
  color:white;
- margin:10px 0;
+ font-size:21px;
 }
 
-.product-card p{
+.product-info p{
  color:#aaa;
  font-size:14px;
 }
 
-.price{
- color:var(--emas)!important;
- font-weight:bold;
- margin-top:12px;
-}
-
-.empty{
- color:#aaa;
- text-align:center;
- grid-column:1/-1;
+.product-tag{
+ display:inline-block;
+ margin-top:15px;
+ padding:5px 12px;
+ border:1px solid #8c6b37;
+ color:var(--emas);
+ border-radius:20px;
+ font-size:12px;
 }
 
 /* KONTAK */
@@ -573,11 +584,102 @@ footer p{
 </div>
 </section>
 
-<!-- PRODUK KAMI -->
+<!-- PRODUK NUSANTARA -->
 
 <section class="products" id="produk">
 <div class="container">
 
+ <div class="section-title">
+  <small>CITA RASA INDONESIA</small>
+  <h2>Produk Nusantara</h2>
+  <p>
+   Mengenal kekayaan kuliner dari berbagai daerah Indonesia.
+  </p>
+ </div>
+
+ <div class="product-grid">
+
+  <div class="product-card">
+   <div class="product-image">🍛</div>
+   <div class="product-info">
+    <small>SUMATERA BARAT</small>
+    <h3>Rendang</h3>
+    <p>
+     Hidangan khas Minangkabau dengan bumbu
+     rempah yang kaya rasa.
+    </p>
+    <span class="product-tag">Makanan Tradisional</span>
+   </div>
+  </div>
+
+  <div class="product-card">
+   <div class="product-image">🥟</div>
+   <div class="product-info">
+    <small>PALEMBANG</small>
+    <h3>Pempek</h3>
+    <p>
+     Olahan ikan dengan cita rasa khas
+     yang disajikan bersama kuah cuko.
+    </p>
+    <span class="product-tag">Makanan Tradisional</span>
+   </div>
+  </div>
+
+  <div class="product-card">
+   <div class="product-image">🍡</div>
+   <div class="product-info">
+    <small>JAWA</small>
+    <h3>Klepon</h3>
+    <p>
+     Kue tradisional berisi gula merah
+     dengan balutan kelapa parut.
+    </p>
+    <span class="product-tag">Jajanan Tradisional</span>
+   </div>
+  </div>
+
+  <div class="product-card">
+   <div class="product-image">🍲</div>
+   <div class="product-info">
+    <small>YOGYAKARTA</small>
+    <h3>Gudeg</h3>
+    <p>
+     Olahan nangka muda dengan rasa manis
+     dan bumbu khas Jawa.
+    </p>
+    <span class="product-tag">Makanan Tradisional</span>
+   </div>
+  </div>
+
+  <div class="product-card">
+   <div class="product-image">🥘</div>
+   <div class="product-info">
+    <small>JAKARTA</small>
+    <h3>Kerak Telor</h3>
+    <p>
+     Kuliner khas Betawi berbahan ketan,
+     telur, dan serundeng.
+    </p>
+    <span class="product-tag">Jajanan Tradisional</span>
+   </div>
+  </div>
+
+  <div class="product-card">
+   <div class="product-image">🥞</div>
+   <div class="product-info">
+    <small>JAWA BARAT</small>
+    <h3>Serabi</h3>
+    <p>
+     Kue tradisional berbahan tepung beras
+     dengan cita rasa khas.
+    </p>
+    <span class="product-tag">Jajanan Tradisional</span>
+   </div>
+  </div>
+
+ </div>
+</div>
+</section>
 
 <!-- KONTAK -->
 
@@ -640,73 +742,6 @@ document.querySelectorAll(".nav-links a").forEach(link=>{
   .classList.remove("active");
  });
 });
-
-// KONEKSI SUPABASE
-
-const db = supabase.createClient(
- "https://lmjezkghnonzqpvdwxpl.supabase.co",
- "sb_publishable_v2JtFAfBiW09J7BLkLIj2Q__c8c7k4q"
-);
-
-// AMANKAN TEKS
-
-function esc(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-// MENAMPILKAN PRODUK
-
-async function tampilkanProduk(){
-
- const daftar = document.getElementById("daftarProduk");
-
- const {data,error} = await db
-  .from("produk_snack")
-  .select("id,nama,kategori,harga,deskripsi")
-  .order("id",{ascending:false});
-
- if(error){
-  daftar.innerHTML =
-   '<p class="empty">Produk belum dapat dimuat.</p>';
-  return;
- }
-
- if(!data || data.length===0){
-  daftar.innerHTML =
-   '<p class="empty">Belum ada produk tersedia.</p>';
-  return;
- }
-
- daftar.innerHTML = data.map((p,index)=>`
-  <div class="product-card">
-
-   <div class="product-number">
-    ${String(index+1).padStart(2,"0")}
-   </div>
-
-   <h3>${esc(p.nama)}</h3>
-
-   <p>Kategori: ${esc(p.kategori)}</p>
-
-   <p>${esc(p.deskripsi)}</p>
-
-   <p class="price">
-    Rp ${Number(p.harga).toLocaleString("id-ID")}
-   </p>
-
-  </div>
- `).join("");
-}
-
-// JALANKAN
-
-tampilkanProduk();
 
 </script>
 
